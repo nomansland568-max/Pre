@@ -23,17 +23,5 @@ jobs:
           java-version: '17'
 
       - uses: gradle/actions/setup-gradle@v4
-
-      - name: Build jar
-        run: |
-          if [ -f ./gradlew ]; then
-            chmod +x ./gradlew
-            ./gradlew build --no-daemon
-          else
-            gradle build --no-daemon
-          fi
-
-      - uses: actions/upload-artifact@v4
         with:
-          name: hcpretender
-          path: "**/build/libs/*.jar"
+          gradle-version: '8.4'
