@@ -25,3 +25,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.4'
+
+      - name: Build jar
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew build --no-daemon
+          else
+            gradle build --no-daemon
+          fi
+
+      - name: Find built jar
+        run: find . -path "*/build/libs/*.jar" -print
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hcpretender
+          path: "**/build/libs/*.jar"
+          if-no-files-found: warn
